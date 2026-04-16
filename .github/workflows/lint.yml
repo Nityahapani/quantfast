@@ -1,0 +1,33 @@
+name: Lint
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install linting tools
+        run: pip install ruff black isort
+
+      - name: ruff
+        run: ruff check quantfast/ --output-format=github
+
+      - name: black
+        # target-version py39 ensures Python 3.11 runner can parse py39-formatted code
+        run: black --check quantfast/ tests/ --target-version py39
+
+      - name: isort
+        run: isort --check-only quantfast/ tests/

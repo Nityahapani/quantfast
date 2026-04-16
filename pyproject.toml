@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantfast"
+version = "0.6.0"
+description = "Rapid ML backtesting for single stocks using free data"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "QuantFast Contributors"}]
+keywords = ["quant", "finance", "backtesting", "machine-learning", "trading"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "yfinance>=0.2.28",
+    "pandas>=1.5,<3.0",
+    "numpy>=1.23",
+    "scikit-learn>=1.2",
+    "xgboost>=1.7",
+    "lightgbm>=3.3",
+    "optuna>=3.0",
+    "shap>=0.41",
+    "plotly>=5.0",
+    "matplotlib>=3.6",
+    "pyarrow>=10.0",
+    "scipy>=1.9",
+    "statsmodels>=0.13",
+    "ta>=0.10.1",
+    "catboost>=1.2",
+    "river>=0.21",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "black>=23.0",
+    "isort>=5.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/quantfast"
+Repository = "https://github.com/yourusername/quantfast"
+Issues = "https://github.com/yourusername/quantfast/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "F401"]
+exclude = ["tests/", "examples/", "scripts/"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.coverage.run]
+source = ["quantfast"]
+omit = ["tests/*", "examples/*", "scripts/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
